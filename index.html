@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src data: 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'">
+<title>世界地理ラボ</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5q8 4 16 0M4 17.5q8-4 16 0"/></symbol>
+<symbol id="flat" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m0-10v.5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a7 6 0 0 1 14 0v2m0-16a3.5 3.5 0 0 1 0 7m2 2q4 1 4 7"/></symbol>
+<symbol id="food" viewBox="0 0 24 24"><path d="M5 17Q1 5 21 3q-1 20-16 14Zm-2 5 12-13"/></symbol>
+<symbol id="lang" viewBox="0 0 24 24"><path d="M5 3h14q3 0 3 3v9q0 3-3 3h-9l-6 4v-4q-2 0-2-3V6q0-3 3-3ZM7 9h10M7 13h6"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></symbol>
+</defs></svg>
+<header><strong><b><svg><use href="#globe"/></svg></b>世界地理ラボ</strong>
+<nav><button id="sphere"><svg><use href="#globe"/></svg>地球儀</button><button id="plane"><svg><use href="#flat"/></svg>世界地図</button></nav>
+<div class="row"><button id="search"><svg><use href="#find"/></svg>国を探す</button><button id="about" aria-label="使い方と出典"><svg><use href="#info"/></svg></button></div></header>
+<main><section id="view"><canvas id="earth" aria-label="ドラッグで動かせる世界地図。国を探すボタンからも選べます。"></canvas>
+<div id="tip"></div><div id="legend"></div><div id="tools"><button id="minus" aria-label="縮小">−</button><button id="plus" aria-label="拡大">＋</button><button id="resetView" aria-label="全体を表示"><svg><use href="#reset"/></svg></button></div>
+<button id="reopen">国の情報</button></section>
+<aside id="card"><div id="detail"></div><footer><button id="prev" aria-label="前の国">‹</button><button id="random">おまかせで旅する</button><button id="next" aria-label="次の国">›</button></footer></aside></main>
+<dialog id="picker"><div class="row"><h2>国を探す</h2><button aria-label="閉じる">×</button></div><input type="search" id="query" placeholder="国名・よみがな・英語で検索" aria-label="国名を入力"><div id="filters"></div><div id="results"></div></dialog>
+<dialog id="help"><div class="row"><h2>使い方と出典</h2><button aria-label="閉じる">×</button></div>
+<p>個人の学習用に作成した世界地理の教材です。地球儀を指で回すか、世界地図をドラッグして国をタップしましょう。ピンチやホイールで拡大できます。小さな国は「国を探す」からも選べます。</p>
+<h3>収録範囲</h3><p>国連加盟193か国とバチカン、パレスチナ、コソボ、台湾の計197件。地域区分は教材用です。境界は簡略化しており、領有権や国家承認についての立場を示しません。一部の島や海外領土は省略、または個別の情報がありません。</p>
+<h3>数字の読み方</h3><p id="stats"></p><p>公用語が多数ある場合は代表例を、指定がない場合は主に使われる言語を載せています。名産品・観光地は一例です。訪問の安全性を示すものではありません。</p>
+<h3>地図とライセンス</h3><p>Natural Earth 1:50m Admin 0（5.1.1、パブリックドメイン）を簡略化。国旗は flag-icons 7.9.0（MIT）。球面計算と投影は d3-geo 3.1.1 ほか（ISC）。操作処理は独自実装です。</p><a style="display:inline-block;color:#205fcb;text-decoration:underline;text-underline-offset:4px;padding:12px 0;font-weight:700;cursor:pointer" href="vendor/LICENSES.txt" target="_blank" rel="noopener">ライセンス全文を確認する</a></dialog>
+<script src="vendor/geo.js"></script><script src="data/world.js"></script><script src="data/countries.js"></script><script src="data/flags.js"></script><script src="app.js"></script>
+</body></html>
